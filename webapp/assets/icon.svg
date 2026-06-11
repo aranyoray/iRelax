@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16263f"/>
+      <stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+    <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5aa9ff"/>
+      <stop offset="1" stop-color="#3d8bff"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <!-- eye outline -->
+  <path d="M 16 64 Q 64 22 112 64 Q 64 106 16 64 Z"
+        fill="none" stroke="url(#iris)" stroke-width="7" stroke-linejoin="round"/>
+  <!-- iris -->
+  <circle cx="64" cy="64" r="19" fill="url(#iris)"/>
+  <circle cx="64" cy="64" r="8.5" fill="#0b1220"/>
+  <circle cx="70" cy="57" r="3.5" fill="#cfe5ff"/>
+  <!-- relaxation arcs -->
+  <path d="M 30 96 Q 64 112 98 96" fill="none" stroke="#4cd6a4" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+</svg>

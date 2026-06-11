@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="iRelax — a privacy-first digital eye-strain and blink-rate monitor. All processing happens on your device." />
+  <meta name="theme-color" content="#0b1220" />
+  <title>iRelax — Blink-Rate &amp; Eye-Strain Monitor</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Soothing blue cue border (shown when blink rate is too low) -->
+  <div id="blink-cue" class="blink-cue" aria-hidden="true"></div>
+
+  <!-- 20-20-20 break overlay -->
+  <div id="break-overlay" class="break-overlay" hidden>
+    <div class="break-card">
+      <div class="break-eye">👁️</div>
+      <h2>Time for a 20-20-20 break</h2>
+      <p>Look at something <strong>20 feet away</strong> for <strong>20 seconds</strong>. Let your eyes refocus and blink naturally.</p>
+      <div class="break-timer" id="break-timer">20</div>
+      <button class="btn btn-ghost" id="break-skip">Skip break</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/icon.svg" alt="" class="brand-icon" />
+      <div>
+        <h1>iRelax</h1>
+        <span class="tagline">Blink-rate &amp; eye-strain monitor</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="privacy-badge" class="privacy-badge" title="Your camera feed never leaves this device. No video is recorded or uploaded.">
+        🔒 100% on-device
+      </span>
+      <button id="settings-btn" class="btn btn-ghost" aria-label="Open settings">⚙️ Settings</button>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- Left column: camera + status -->
+    <section class="panel camera-panel">
+      <div class="video-wrap" id="video-wrap">
+        <video id="webcam" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div id="video-placeholder" class="video-placeholder">
+          <div class="placeholder-inner">
+            <div class="placeholder-eye">
+              <div class="eye-outline"><div class="eye-pupil"></div></div>
+            </div>
+            <h2>Protect your eyes while you study</h2>
+            <p>
+              When you stare at a screen your blink rate can drop by more than half,
+              drying out your eyes and causing headaches. iRelax watches your blink
+              rate and gently reminds you to blink — entirely on your device.
+            </p>
+            <button id="start-btn" class="btn btn-primary">▶ Start monitoring</button>
+            <p class="placeholder-note" id="loading-status">Camera is only used locally. Nothing is recorded or uploaded.</p>
+          </div>
+        </div>
+        <div class="video-badges">
+          <span id="face-badge" class="badge badge-muted" hidden>No face detected</span>
+          <span id="eye-badge" class="badge badge-muted" hidden>—</span>
+        </div>
+      </div>
+      <div class="camera-controls" id="camera-controls" hidden>
+        <button id="stop-btn" class="btn btn-danger">■ Stop session</button>
+        <label class="toggle-inline">
+          <input type="checkbox" id="mesh-toggle" checked />
+          <span>Show eye tracking</span>
+        </label>
+        <label class="toggle-inline">
+          <input type="checkbox" id="privacy-toggle" />
+          <span>Hide my video</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Right column: live metrics -->
+    <section class="metrics-col">
+
+      <div class="panel stat-hero" id="bpm-hero">
+        <div class="stat-hero-main">
+          <div class="stat-hero-value"><span id="bpm-value">–</span><small> blinks/min</small></div>
+          <div class="stat-hero-label" id="bpm-status">Waiting to start…</div>
+        </div>
+        <div class="bpm-gauge">
+          <svg viewBox="0 0 120 70" class="gauge-svg" aria-hidden="true">
+            <path class="gauge-track" d="M 10 65 A 52 52 0 0 1 110 65" />
+            <path class="gauge-fill" id="gauge-fill" d="M 10 65 A 52 52 0 0 1 110 65" />
+          </svg>
+          <div class="gauge-zones"><span>dry</span><span>healthy</span></div>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="panel stat-card">
+          <div class="stat-value" id="total-blinks">0</div>
+          <div class="stat-label">Blinks this session</div>
+        </div>
+        <div class="panel stat-card">
+          <div class="stat-value" id="session-time">0:00</div>
+          <div class="stat-label">Session time</div>
+        </div>
+        <div class="panel stat-card">
+          <div class="stat-value" id="alerts-count">0</div>
+          <div class="stat-label">Low-blink alerts</div>
+        </div>
+        <div class="panel stat-card">
+          <div class="stat-value" id="next-break">20:00</div>
+          <div class="stat-label">Next 20-20-20 break</div>
+        </div>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="panel-title">
+          <h3>Blink rate over time</h3>
+          <span class="legend">
+            <span class="legend-item"><i class="dot dot-healthy"></i>healthy zone</span>
+            <span class="legend-item"><i class="dot dot-rate"></i>your rate</span>
+          </span>
+        </div>
+        <canvas id="chart" height="160"></canvas>
+      </div>
+
+      <div class="panel tips-panel">
+        <h3>Why this matters</h3>
+        <ul>
+          <li><strong>Normal blink rate:</strong> 15–20 blinks per minute.</li>
+          <li><strong>While on screens:</strong> often drops below 7 — over a 50% reduction.</li>
+          <li>Low blink rates dry the tear film, causing <em>Computer Vision Syndrome</em>: dry eyes, blurred vision and tension headaches.</li>
+          <li>When the screen edge glows <span class="blue-word">blue</span>, take it as a gentle cue: <strong>blink fully a few times</strong>.</li>
+        </ul>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Settings drawer -->
+  <div id="settings-backdrop" class="settings-backdrop" hidden></div>
+  <aside id="settings-drawer" class="settings-drawer" hidden aria-label="Settings">
+    <div class="settings-head">
+      <h2>Settings</h2>
+      <button id="settings-close" class="btn btn-ghost" aria-label="Close settings">✕</button>
+    </div>
+
+    <div class="setting">
+      <label for="threshold-input">Healthy blink threshold</label>
+      <div class="setting-row">
+        <input type="range" id="threshold-input" min="6" max="16" step="1" value="11" />
+        <span class="setting-value"><span id="threshold-value">11</span>/min</span>
+      </div>
+      <p class="setting-help">Alert me when my blink rate stays below this for a while. Eye doctors suggest 10–12+.</p>
+    </div>
+
+    <div class="setting">
+      <label for="sensitivity-input">Blink detection sensitivity</label>
+      <div class="setting-row">
+        <input type="range" id="sensitivity-input" min="1" max="5" step="1" value="3" />
+        <span class="setting-value" id="sensitivity-value">Normal</span>
+      </div>
+      <p class="setting-help">Raise this if your blinks are being missed (e.g. with glasses or dim lighting).</p>
+    </div>
+
+    <div class="setting">
+      <label for="break-input">20-20-20 break interval</label>
+      <div class="setting-row">
+        <input type="range" id="break-input" min="5" max="40" step="5" value="20" />
+        <span class="setting-value"><span id="break-value">20</span> min</span>
+      </div>
+    </div>
+
+    <div class="setting setting-toggles">
+      <label class="toggle-row"><input type="checkbox" id="cue-toggle" checked /> <span>Blue border blink cue</span></label>
+      <label class="toggle-row"><input type="checkbox" id="break-toggle" checked /> <span>20-20-20 break reminders</span></label>
+      <label class="toggle-row"><input type="checkbox" id="sound-toggle" /> <span>Soft chime with cues</span></label>
+      <label class="toggle-row"><input type="checkbox" id="notify-toggle" /> <span>Browser notifications</span></label>
+    </div>
+
+    <div class="setting">
+      <button id="reset-stats" class="btn btn-ghost">Reset session statistics</button>
+    </div>
+
+    <p class="settings-foot">
+      iRelax runs MediaPipe Face Landmarker entirely in your browser via WebAssembly.
+      No images, video or statistics ever leave your device.
+    </p>
+  </aside>
+
+  <footer class="footer">
+    Built for the Congressional App Challenge · iRelax is a wellness aid, not a medical device.
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
