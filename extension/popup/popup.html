@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>iRelax</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <img src="../icons/icon48.png" alt="" class="logo" />
+      <div class="title">
+        <strong>iRelax</strong>
+        <span>Blink &amp; eye-strain monitor</span>
+      </div>
+      <span class="lock" title="Your camera feed never leaves this device.">🔒</span>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="bpm"><span id="bpm">–</span><small>blinks/min</small></div>
+      <div class="status" id="status">Paused</div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><span id="blinks">0</span><label>blinks</label></div>
+      <div class="stat"><span id="time">0:00</span><label>session</label></div>
+      <div class="stat"><span id="break">–</span><label>next break</label></div>
+    </section>
+
+    <button id="toggle" class="btn btn-primary">▶ Start monitoring</button>
+    <p class="hint" id="hint">Uses your webcam locally to count blinks. Nothing is recorded or uploaded.</p>
+
+    <section class="toggles" id="toggles" hidden>
+      <label><input type="checkbox" id="cue" /> <span>Blink cue glow</span></label>
+      <label><input type="checkbox" id="breaks" /> <span>20-20-20 breaks</span></label>
+      <label><input type="checkbox" id="notify" /> <span>Notify in other apps</span></label>
+      <label><input type="checkbox" id="sound" /> <span>Soft chime</span></label>
+    </section>
+
+    <footer class="foot">
+      <a href="#" id="open-dashboard">Dashboard &amp; settings</a>
+      <span class="dot">·</span>
+      <a href="#" id="open-privacy">Privacy</a>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
