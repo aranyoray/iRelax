@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>iRelax — Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="../icons/icon128.png" alt="" class="brand-icon" />
+        <div>
+          <h1>iRelax</h1>
+          <span class="tagline">Blink-rate &amp; eye-strain monitor</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="privacy-badge" title="Your camera feed never leaves this device. No video is recorded or uploaded.">🔒 100% on-device</span>
+        <button id="toggle" class="btn btn-primary">▶ Start monitoring</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="col">
+        <div class="panel stat-hero" id="hero">
+          <div>
+            <div class="hero-value"><span id="bpm">–</span><small> blinks/min</small></div>
+            <div class="hero-status" id="status">Paused — press “Start monitoring”.</div>
+          </div>
+          <div class="gauge">
+            <svg viewBox="0 0 120 70" class="gauge-svg" aria-hidden="true">
+              <path class="gauge-track" d="M 10 65 A 52 52 0 0 1 110 65" />
+              <path class="gauge-fill" id="gauge-fill" d="M 10 65 A 52 52 0 0 1 110 65" />
+            </svg>
+            <div class="gauge-zones"><span>dry</span><span>healthy</span></div>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="panel stat-card"><div class="stat-value" id="blinks">0</div><div class="stat-label">Blinks this session</div></div>
+          <div class="panel stat-card"><div class="stat-value" id="time">0:00</div><div class="stat-label">Session time</div></div>
+          <div class="panel stat-card"><div class="stat-value" id="alerts">0</div><div class="stat-label">Low-blink cues</div></div>
+          <div class="panel stat-card"><div class="stat-value" id="break">–</div><div class="stat-label">Next 20-20-20 break</div></div>
+        </div>
+
+        <div class="panel chart-panel">
+          <div class="panel-title">
+            <h3>Blink rate over time</h3>
+            <span class="legend">
+              <span class="legend-item"><i class="dot dot-healthy"></i>healthy zone</span>
+              <span class="legend-item"><i class="dot dot-rate"></i>your rate</span>
+            </span>
+          </div>
+          <canvas id="chart" height="170"></canvas>
+        </div>
+
+        <div class="panel info-panel">
+          <h3>Why this matters</h3>
+          <ul>
+            <li><strong>Normal blink rate:</strong> 15–20 blinks per minute.</li>
+            <li><strong>While on screens:</strong> it often drops below 7 — over a 50% reduction.</li>
+            <li>Low blinking dries the tear film, causing <em>Computer Vision Syndrome</em>: dry eyes, blurred vision and tension headaches.</li>
+            <li>When the screen edges glow <span class="blue-word">blue</span>, take it as a gentle cue to <strong>blink fully a few times</strong>.</li>
+            <li>Every 20 minutes, the <strong>20-20-20 break</strong> reminds you to look 20 feet away for 20 seconds.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="col">
+        <div class="panel">
+          <h3 class="panel-h">Settings</h3>
+
+          <div class="setting">
+            <label for="threshold">Healthy blink threshold</label>
+            <div class="setting-row">
+              <input type="range" id="threshold" min="6" max="16" step="1" />
+              <span class="setting-value"><span id="threshold-v">11</span>/min</span>
+            </div>
+            <p class="help">Show a cue when your blink rate stays below this for a while. Eye doctors suggest 10–12+.</p>
+          </div>
+
+          <div class="setting">
+            <label for="sensitivity">Blink detection sensitivity</label>
+            <div class="setting-row">
+              <input type="range" id="sensitivity" min="1" max="5" step="1" />
+              <span class="setting-value" id="sensitivity-v">Normal</span>
+            </div>
+            <p class="help">Raise this if blinks are being missed (e.g. with glasses or in dim lighting).</p>
+          </div>
+
+          <div class="setting">
+            <label for="break">20-20-20 break interval</label>
+            <div class="setting-row">
+              <input type="range" id="break-input" min="5" max="40" step="5" />
+              <span class="setting-value"><span id="break-v">20</span> min</span>
+            </div>
+          </div>
+
+          <div class="setting setting-toggles">
+            <label class="toggle-row"><input type="checkbox" id="cue" /> <span>Blue edge glow blink cue</span></label>
+            <label class="toggle-row"><input type="checkbox" id="breaks" /> <span>20-20-20 break reminders</span></label>
+            <label class="toggle-row"><input type="checkbox" id="notify" /> <span>Notify me when I'm in another app</span></label>
+            <label class="toggle-row"><input type="checkbox" id="sound" /> <span>Soft chime with cues</span></label>
+            <label class="toggle-row"><input type="checkbox" id="resume" /> <span>Resume monitoring when Chrome starts</span></label>
+          </div>
+
+          <button id="reset" class="btn btn-ghost">Reset session statistics</button>
+        </div>
+
+        <div class="panel disclaimer">
+          <h3 class="panel-h">Good to know</h3>
+          <p class="emph">iRelax is a wellness aid, not a medical device.</p>
+          <p>It does not diagnose, treat or prevent any condition. If you have persistent eye pain, blurred vision or other symptoms, please see an eye-care professional.</p>
+          <p>Detection accuracy varies with lighting, camera quality, glasses and how you sit. The blink count is an estimate meant to build a healthy habit — not a clinical measurement.</p>
+          <hr />
+          <p class="emph">Your privacy</p>
+          <p>The camera is used only on this device. Video frames are analysed in memory and immediately discarded — no images, video or statistics are ever recorded or sent anywhere. Monitoring runs only while you turn it on.</p>
+          <p><a href="#" id="open-privacy">Read the full privacy policy →</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      iRelax · privacy-first digital eye-strain monitor · all processing happens on your device
+    </footer>
+
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>iRelax monitor</title>
+  </head>
+  <body>
+    <!-- Hidden document that holds the camera and runs blink detection in the
+         background. Nothing here is ever shown to the user; the live video is
+         analysed in memory and immediately discarded. -->
+    <video id="cam" autoplay playsinline muted></video>
+    <script type="module" src="offscreen.js"></script>
+  </body>
+</html>

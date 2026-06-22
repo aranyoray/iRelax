@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to iRelax</title>
+    <link rel="stylesheet" href="welcome.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <img src="../icons/icon128.png" alt="iRelax" class="logo" />
+      <h1>Protect your eyes while you browse</h1>
+      <p class="lede">
+        When you stare at a screen your blink rate can drop by more than half —
+        drying out your eyes and causing headaches. iRelax quietly watches your
+        blink rate with your webcam and gently reminds you to blink and rest your
+        eyes, on <strong>any</strong> page you visit.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="ico">👁️</div>
+          <h3>Gentle blink cue</h3>
+          <p>When your blink rate drops, the screen edges glow a soft blue — a subconscious nudge to blink.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🌿</div>
+          <h3>20-20-20 breaks</h3>
+          <p>Every 20 minutes, a calm reminder to look 20 feet away for 20 seconds.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🔒</div>
+          <h3>100% on-device</h3>
+          <p>Video is analysed in your browser and instantly discarded. No accounts, no servers, nothing uploaded.</p>
+        </div>
+      </div>
+
+      <button id="enable" class="btn btn-primary">Enable camera &amp; start</button>
+      <p class="status" id="status">
+        iRelax needs your webcam to count blinks. The camera light will stay on while monitoring is active; turn it off anytime from the toolbar icon.
+      </p>
+
+      <div class="success" id="success" hidden>
+        <h2>✅ You're all set</h2>
+        <p>iRelax is now watching your blink rate. Look for the soft blue glow when it's time to blink, and check your live stats from the toolbar icon.</p>
+        <button id="open-dashboard" class="btn btn-ghost">Open dashboard</button>
+      </div>
+
+      <p class="fineprint">
+        iRelax is a wellness aid, not a medical device, and does not diagnose or
+        treat any condition. Detection is an estimate that varies with lighting and
+        camera quality. <a href="#" id="open-privacy">Privacy policy</a>
+      </p>
+    </main>
+    <script src="welcome.js"></script>
+  </body>
+</html>

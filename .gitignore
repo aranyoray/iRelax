@@ -1,11 +1,9 @@
 # macOS
 .DS_Store
 
-# Xcode
-ios/**/xcuserdata/
-ios/**/*.xcuserstate
-ios/**/DerivedData/
+# Build artifacts
 build/
+*.zip
 
 # Editors
 .vscode/
